@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Olahin Admin - Kategori Bahan</title>
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body class="admin-layout">
+
+    <div id="admin-sidebar-placeholder"></div>
+
+    <main class="admin-main">
+        <header class="admin-topbar">
+            <div class="admin-topbar-title">
+                <h2>Kategori Bahan</h2>
+                <p>Kelola kategori bahan baku masakan</p>
+            </div>
+            
+            <button class="btn-primary" style="padding: 10px 20px; font-size: 13px;" onclick="openAddKatModal()">+ Tambah Kategori</button>
+        </header>
+
+        <div class="admin-body">
+            <div class="admin-table-wrap" style="max-width: 600px;">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th width="10%">ID</th>
+                            <th width="60%">Nama Kategori</th>
+                            <th width="30%" style="text-align: center;">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="kat-tbody">
+                        <!-- Data dimuat via JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <footer class="admin-footer">
+            <span>&copy; <script>document.write(new Date().getFullYear())</script> Olahin Admin</span>
+            <a href="#">Bantuan & Support</a>
+        </footer>
+    </main>
+
+    <div class="modal-overlay" id="modal-kat">
+        <div class="modal-box" style="max-width: 400px;">
+            <div class="modal-header">
+                <h3 id="modal-kat-title">Kategori</h3>
+                <button class="modal-close" onclick="closeKatModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="form-kat" onsubmit="submitKat(event)">
+                    <input type="hidden" id="kat-id">
+                    <div class="form-group">
+                        <label>Nama Kategori</label>
+                        <input type="text" id="kat-nama" required>
+                    </div>
+                    <button type="submit" class="btn-primary" style="width: 100%;">Simpan</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        fetch('../components/sidebar-admin.html').then(r => r.text()).then(html => {
+            document.getElementById('admin-sidebar-placeholder').innerHTML = html;
+            const script = document.getElementById('admin-sidebar-placeholder').querySelector('script');
+            if (script) eval(script.innerText);
+        });
+
+        async function loadKategori() {
+            try {
+                const res = await fetch('../api/admin_kategori_bahan.php');
+                if (res.status === 401 || res.status === 403) { window.location.href = 'login.html'; return; }
+                const data = await res.json();
+                
+                const tbody = document.getElementById('kat-tbody');
+                tbody.innerHTML = '';
+                
+                if (data.success && data.data) {
+                    data.data.forEach(k => {
+                        const tr = document.createElement('tr');
+                        tr.innerHTML = `
+                            <td>${k.id_kategori}</td>
+                            <td style="font-weight:700; color:var(--text-dark);">${k.nama_kategori}</td>
+                            <td>
+                                <div class="admin-row-actions">
+                                    <button class="admin-edit-btn" onclick="openEditKatModal(${k.id_kategori}, '${k.nama_kategori}')">✏️ Edit</button>
+                                    <button class="admin-del-btn" onclick="deleteKat(${k.id_kategori})">🗑️ Hapus</button>
+                                </div>
+                            </td>
+                        `;
+                        tbody.appendChild(tr);
+                    });
+                }
+            } catch (err) {}
+        }
+
+        function openAddKatModal() {
+            document.getElementById('kat-id').value = '';
+            document.getElementById('kat-nama').value = '';
+            document.getElementById('modal-kat-title').textContent = 'Tambah Kategori';
+            document.getElementById('modal-kat').classList.add('active');
+            document.getElementById('kat-nama').focus();
+        }
+
+        function openEditKatModal(id, nama) {
+            document.getElementById('kat-id').value = id;
+            document.getElementById('kat-nama').value = nama;
+            document.getElementById('modal-kat-title').textContent = 'Edit Kategori';
+            document.getElementById('modal-kat').classList.add('active');
+            document.getElementById('kat-nama').focus();
+        }
+
+        function closeKatModal() {
+            document.getElementById('modal-kat').classList.remove('active');
+        }
+
+        async function submitKat(e) {
+            e.preventDefault();
+            const id = document.getElementById('kat-id').value;
+            const nama = document.getElementById('kat-nama').value.trim();
+            const action = id ? 'update' : 'create';
+            
+            const payload = { action, nama_kategori: nama };
+            if (id) payload.id_kategori = id;
+
+            try {
+                const res = await fetch('../api/admin_kategori_bahan.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+                if (data.success) {
+                    closeKatModal();
+                    loadKategori();
+                } else alert(data.message);
+            } catch (err) { alert('Terjadi kesalahan'); }
+        }
+
+        async function deleteKat(id) {
+            if (!confirm('Hapus kategori ini?')) return;
+            try {
+                const res = await fetch('../api/admin_kategori_bahan.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ action: 'delete', id_kategori: id })
+                });
+                const data = await res.json();
+                if (data.success) loadKategori();
+                else alert(data.message);
+            } catch (err) { alert('Terjadi kesalahan'); }
+        }
+
+        document.addEventListener('DOMContentLoaded', loadKategori);
+    </script>
+</body>
+</html>
+

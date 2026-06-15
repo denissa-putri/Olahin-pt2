@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Olahin - Register</title>
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/auth.css">
+</head>
+<body class="auth-page">
+
+    <div class="auth-card">
+        <div class="auth-left">
+            <div class="auth-logo-circle">🥗</div>
+            <h1 class="brand-name">Olah<span>in</span></h1>
+            <p class="brand-tagline">Mulai atur dapurmu dengan lebih cerdas.</p>
+        </div>
+        
+        <div class="auth-right">
+            <h2>Buat Akun</h2>
+            <p class="auth-subtitle">Daftar untuk mengelola kulkas & resepmu.</p>
+            
+            <div id="alert-box" class="auth-alert"></div>
+            
+            <form id="register-form">
+                <div class="auth-input-group">
+                    <label>Nama Lengkap</label>
+                    <input type="text" id="reg-name" placeholder="John Doe" required>
+                </div>
+                
+                <div class="auth-input-group">
+                    <label>Email Mahasiswa</label>
+                    <input type="email" id="reg-email" placeholder="nama@student.kampus.ac.id" required>
+                </div>
+                
+                <div class="auth-input-group">
+                    <label>Kata Sandi</label>
+                    <input type="password" id="reg-password" placeholder="••••••••" required>
+                </div>
+                
+                <button type="submit" class="btn-login" id="btn-register">Daftar Sekarang</button>
+            </form>
+            
+            <div class="auth-footer">
+                Sudah punya akun? <a href="../login.html">Masuk di sini</a>
+            </div>
+            
+            <p class="auth-terms">Dengan mendaftar, kamu menyetujui <b>Syarat Ketentuan</b> dan <b>Kebijakan Privasi</b> kami.</p>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('register-form');
+        const alertBox = document.getElementById('alert-box');
+        const btnReg = document.getElementById('btn-register');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const nama = document.getElementById('reg-name').value.trim();
+            const email = document.getElementById('reg-email').value.trim();
+            const password = document.getElementById('reg-password').value.trim();
+
+            if (!nama || !email || !password) {
+                alertBox.textContent = 'Semua field wajib diisi.';
+                alertBox.className = 'auth-alert error';
+                return;
+            }
+
+            btnReg.disabled = true;
+            btnReg.textContent = 'Memproses...';
+
+            try {
+                const res = await fetch('../api/register.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ nama, email, password })
+                });
+                const data = await res.json();
+
+                if (data.success) {
+                    alertBox.textContent = data.message;
+                    alertBox.className = 'auth-alert success';
+                    setTimeout(() => window.location.href = '../login.html', 1500);
+                } else {
+                    alertBox.textContent = data.message;
+                    alertBox.className = 'auth-alert error';
+                    btnReg.disabled = false;
+                    btnReg.textContent = 'Daftar Sekarang';
+                }
+            } catch (err) {
+                alertBox.textContent = 'Terjadi kesalahan koneksi.';
+                alertBox.className = 'auth-alert error';
+                btnReg.disabled = false;
+                btnReg.textContent = 'Daftar Sekarang';
+            }
+        });
+    </script>
+</body>
+</html>
+

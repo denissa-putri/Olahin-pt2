@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Olahin Admin - Dashboard</title>
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body class="admin-layout">
+
+    <div id="admin-sidebar-placeholder"></div>
+
+    <main class="admin-main">
+        <header class="admin-topbar">
+            <div class="admin-topbar-title">
+                <h2>Admin Dashboard</h2>
+                <p>Overview of system metrics</p>
+            </div>
+        </header>
+
+        <div class="admin-body">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; margin-bottom: 32px;">
+                <div class="card" style="padding: 24px;">
+                    <h3 style="font-size: 14px; color: var(--text-mid); margin-bottom: 8px;">Total Users</h3>
+                    <div style="font-size: 32px; font-weight: 900; color: var(--text-dark);">1,248</div>
+                </div>
+                <div class="card" style="padding: 24px;">
+                    <h3 style="font-size: 14px; color: var(--text-mid); margin-bottom: 8px;">Master Bahan</h3>
+                    <div style="font-size: 32px; font-weight: 900; color: var(--primary);">145</div>
+                </div>
+                <div class="card" style="padding: 24px;">
+                    <h3 style="font-size: 14px; color: var(--text-mid); margin-bottom: 8px;">Kategori Bahan</h3>
+                    <div style="font-size: 32px; font-weight: 900; color: var(--green-dark);">12</div>
+                </div>
+                <div class="card" style="padding: 24px;">
+                    <h3 style="font-size: 14px; color: var(--text-mid); margin-bottom: 8px;">Resep Dibuat</h3>
+                    <div style="font-size: 32px; font-weight: 900; color: #1D4ED8;">892</div>
+                </div>
+            </div>
+
+            <div class="card" style="padding: 32px; text-align: center;">
+                <h2 style="font-size: 24px; font-weight: 800; color: var(--text-dark); margin-bottom: 12px;">Selamat Datang di Panel Admin Olahin</h2>
+                <p style="color: var(--text-mid); font-size: 15px; max-width: 600px; margin: 0 auto;">Gunakan menu di sidebar kiri untuk mengelola data master bahan dan kategori yang akan tersedia bagi user di aplikasi utama.</p>
+            </div>
+        </div>
+
+        <footer class="admin-footer">
+            <span>&copy; <script>document.write(new Date().getFullYear())</script> Olahin Admin</span>
+            <a href="#">Bantuan & Support</a>
+        </footer>
+    </main>
+
+    <script>
+        fetch('../components/sidebar-admin.html').then(r => r.text()).then(html => {
+            document.getElementById('admin-sidebar-placeholder').innerHTML = html;
+            // Execute any scripts in the loaded HTML
+            const script = document.getElementById('admin-sidebar-placeholder').querySelector('script');
+            if (script) eval(script.innerText);
+        });
+        
+        async function logoutAdmin() {
+            await fetch('../api/logout.php', { method: 'POST' });
+            window.location.href = 'login.html';
+        }
+    </script>
+</body>
+</html>
+

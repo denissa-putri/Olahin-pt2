@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Olahin - Detail Resep</title>
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/resep.css">
+</head>
+<body class="page-wrapper">
+
+    <div id="header-placeholder"></div>
+
+    <main style="padding: 40px 6%; max-width: 1000px; margin: 0 auto;">
+        <a href="resep.html" class="detail-back">← Kembali ke Koleksi Resep</a>
+
+        <div class="detail-hero">
+            <div class="detail-thumb" id="detail-thumb"></div>
+            <div>
+                <h1 id="detail-title">Judul Resep</h1>
+                <div class="detail-meta">
+                    <span class="detail-meta-item" id="detail-time">Waktu: -</span>
+                    <span class="detail-meta-item" id="detail-porsi">Porsi: -</span>
+                    <span class="detail-meta-item" id="detail-diff">Kesulitan: -</span>
+                </div>
+                <button id="btnEditResep" class="btn-primary" style="margin-top: 15px; padding: 6px 16px; font-size: 0.9rem; display: none; background-color: #ff9f43;" onclick="editResep()">✏️ Edit Resep</button>
+            </div>
+        </div>
+
+        <!-- Bahan yang Dibutuhkan -->
+        <div class="detail-content" id="bahan-section">
+            <h3>🥘 Bahan-bahan yang Dibutuhkan</h3>
+            <div id="detail-bahan-list" class="bahan-list">
+                <p style="color: var(--text-light);">Memuat bahan...</p>
+            </div>
+        </div>
+
+        <!-- Instruksi Memasak -->
+        <div class="detail-content">
+            <h3>👨‍🍳 Instruksi Memasak</h3>
+            <p id="detail-instructions">Memuat instruksi...</p>
+        </div>
+
+        <!-- Tombol Selesai Masak -->
+        <div class="selesai-masak-section">
+            <button class="btn-selesai-masak" id="btn-selesai-masak">
+                <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                Selesai Masak
+            </button>
+            <p class="selesai-masak-desc">Klik untuk menandai bahwa kamu sudah selesai memasak. Stok bahan akan dipotong dan bahan yang kurang masuk ke daftar belanja.</p>
+        </div>
+
+        <!-- Section Catatan Masak -->
+        <div class="catatan-section">
+            <h3>📝 Catatan Memasak</h3>
+            <p class="catatan-desc">Catat pengalaman memasakmu! Misalnya tips, kesalahan, atau penyesuaian resep yang kamu lakukan.</p>
+
+            <!-- Catatan yang sudah ada -->
+            <div id="catatan-list" class="catatan-list">
+                <!-- Dimuat via JS -->
+            </div>
+
+            <!-- Form tambah catatan baru -->
+            <div class="catatan-form-wrap">
+                <h4>Tambah Catatan Baru</h4>
+                <form id="form-catatan">
+                    <textarea id="catatan-text" class="catatan-textarea" placeholder="Tulis catatanmu di sini... Contoh: 'Garam kurang sedikit, lain kali tambah 1 sdt'" required></textarea>
+
+                    <div class="audio-upload-wrap">
+                        <label class="audio-upload-label">
+                            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"/><path d="M19 10v2a7 7 0 01-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+                            Upload Voice Note (Opsional)
+                        </label>
+                        <input type="file" id="catatan-audio" class="audio-upload-input" accept="audio/*">
+                    </div>
+
+                    <button type="submit" class="catatan-submit" id="btn-submit-catatan">
+                        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                        Simpan Catatan
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div style="text-align: right; margin-top: 40px;">
+            <button class="hapus-resep-btn" id="btn-hapus-resep">🗑️ Hapus Resep Ini</button>
+        </div>
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+    <!-- Modal Selesai Masak -->
+    <div class="modal-overlay" id="modal-selesai-masak">
+        <div class="modal-box" style="max-width: 560px;">
+            <div class="modal-header">
+                <h3>✅ Selesai Masak — Pilih Bahan yang Digunakan</h3>
+                <button class="modal-close" id="close-selesai-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p style="font-size: 14px; color: var(--text-light); margin-bottom: 16px;">Centang bahan yang kamu gunakan dan sesuaikan jumlahnya. Stok akan dikurangi dan bahan yang kurang masuk ke daftar belanja.</p>
+                <div id="selesai-bahan-list" class="selesai-bahan-list">
+                    <!-- Generated by JS -->
+                </div>
+                <button class="btn-primary" id="btn-confirm-selesai" style="width: 100%; margin-top: 16px;">Konfirmasi Selesai Masak</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        fetch('../components/header.html').then(r => r.text()).then(html => { document.getElementById('header-placeholder').innerHTML = html; const script = document.getElementById('header-placeholder').querySelector('script'); if(script) eval(script.innerText); });
+        fetch('../components/footer.html').then(r => r.text()).then(html => document.getElementById('footer-placeholder').innerHTML = html);
+    </script>
+    <script src="../assets/js/detail_resep.js"></script>
+</body>
+</html>

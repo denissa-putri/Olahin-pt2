@@ -1,0 +1,61 @@
+<nav class="navbar">
+    <a href="#" class="nav-brand" id="brand-link">
+        <span class="brand-icon">🥘</span>Olah<span>in</span>
+    </a>
+    <div class="nav-links">
+        <a href="#" class="nav-item" id="nav-home">Beranda</a>
+        <a href="#" class="nav-item" id="nav-recipe">Resep</a>
+        <a href="#" class="nav-item" id="nav-budget">Anggaran</a>
+        <a href="#" class="nav-item" id="nav-fridge">Kelola bahan</a>
+        <div class="nav-right">
+            <button class="nav-notif" id="nav-bell" title="Notifikasi">
+                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 01-3.46 0"></path></svg>
+            </button>
+            <span class="nav-username" id="nav-username"></span>
+            <a href="#" class="nav-avatar" id="nav-avatar">U</a>
+        </div>
+    </div>
+</nav>
+
+<script>
+    (function() {
+        const isRoot = !window.location.pathname.includes('/pages/');
+        const basePath = isRoot ? '' : '../';
+        const pageFolder = isRoot ? 'pages/' : '';
+
+        document.getElementById('brand-link').href = basePath + 'dashboard.html';
+        document.getElementById('nav-home').href = basePath + 'dashboard.html';
+        document.getElementById('nav-budget').href = basePath + 'anggaran.html';
+        document.getElementById('nav-fridge').href = basePath + pageFolder + 'kelola_bahan.html';
+        document.getElementById('nav-recipe').href = basePath + pageFolder + 'resep.html';
+        document.getElementById('nav-avatar').href = basePath + 'profile.html';
+
+        const currentPath = window.location.pathname;
+        if (currentPath.includes('dashboard.html')) document.getElementById('nav-home').classList.add('active');
+        if (currentPath.includes('anggaran.html')) document.getElementById('nav-budget').classList.add('active');
+        if (currentPath.includes('kelola_bahan.html')) document.getElementById('nav-fridge').classList.add('active');
+        if (currentPath.includes('resep.html') || currentPath.includes('detail_resep.html') || currentPath.includes('tambah_resep.html')) document.getElementById('nav-recipe').classList.add('active');
+
+        window.logoutUser = async function() {
+            if (confirm('Apakah Anda yakin ingin keluar?')) {
+                await fetch(basePath + 'api/logout.php', { method: 'POST' });
+                window.location.href = basePath + 'login.html';
+            }
+        };
+
+        fetch(basePath + 'api/profile_handler.php')
+            .then(res => res.json())
+            .then(data => {
+                if (data.success && data.user) {
+                    const avatar = document.getElementById('nav-avatar');
+                    const usernameEl = document.getElementById('nav-username');
+                    if (usernameEl) usernameEl.textContent = data.user.username;
+                    if (data.user.foto_profil && data.user.foto_profil !== 'default.png') {
+                        avatar.innerHTML = `<img src="${basePath}uploads/${data.user.foto_profil}" alt="Avatar">`;
+                    } else {
+                        avatar.textContent = data.user.username.charAt(0).toUpperCase();
+                    }
+                }
+            }).catch(() => {});
+    })();
+</script>

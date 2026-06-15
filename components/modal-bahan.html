@@ -1,0 +1,37 @@
+<div class="modal-overlay" id="modal-bahan">
+    <div class="modal-box">
+        <div class="modal-header">
+            <h3>Tambah Bahan Kulkas</h3>
+            <button class="modal-close" id="modal-bahan-close">&times;</button>
+        </div>
+        <div class="modal-body">
+            <form id="form-bahan">
+                <div class="form-group">
+                    <label>Nama Bahan</label>
+                    <input type="text" id="bahan-name" placeholder="Misal: Daging Ayam, Bawang Merah" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Kategori</label>
+                        <select id="bahan-category" required>
+                            <option value="Sayuran">Sayuran</option>
+                            <option value="Daging & Ikan">Daging & Ikan</option>
+                            <option value="Bumbu Dapur">Bumbu Dapur</option>
+                            <option value="Karbohidrat">Karbohidrat</option>
+                            <option value="Lainnya">Lainnya</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Kuantitas</label>
+                        <input type="text" id="bahan-qty" placeholder="Misal: 500 gr, 2 buah" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Tanggal Kadaluarsa Estimasi</label>
+                    <input type="date" id="bahan-exp" required>
+                </div>
+                <button type="submit" class="btn-primary" style="width: 100%; margin-top: 10px;">Simpan ke Kulkas</button>
+            </form>
+        </div>
+    </div>
+</div>

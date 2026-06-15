@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Olahin Admin - Kelola Bahan</title>
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body class="admin-layout">
+
+    <div id="admin-sidebar-placeholder"></div>
+
+    <main class="admin-main">
+        <header class="admin-topbar">
+            <div class="admin-topbar-title">
+                <h2>Master Bahan</h2>
+                <p>Kelola daftar bahan baku yang tersedia untuk pengguna</p>
+            </div>
+            
+            <div style="display: flex; gap: 16px; align-items: center;">
+                <div class="admin-search">
+                    <span class="admin-search-icon">🔍</span>
+                    <input type="text" id="search-bahan" placeholder="Cari bahan...">
+                </div>
+                <button class="btn-primary" style="padding: 10px 20px; font-size: 13px;" id="btn-add-bahan">+ Tambah Bahan</button>
+            </div>
+        </header>
+
+        <div class="admin-body">
+            <div class="admin-table-wrap">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th width="5%">No</th>
+                            <th width="30%">Nama Bahan</th>
+                            <th width="20%">Kategori</th>
+                            <th width="15%">Satuan</th>
+                            <th width="20%">Harga Estimasi</th>
+                            <th width="10%" style="text-align: center;">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-bahan-tbody">
+                        <!-- Data dimuat via JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <footer class="admin-footer">
+            <span>&copy; <script>document.write(new Date().getFullYear())</script> Olahin Admin</span>
+            <a href="#">Bantuan & Support</a>
+        </footer>
+    </main>
+
+    <!-- Modal Tambah Bahan -->
+    <div class="modal-overlay" id="modal-add-bahan">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3>Tambah Master Bahan</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="form-add-bahan">
+                    <div class="form-group">
+                        <label>Nama Bahan</label>
+                        <input type="text" id="add-nama" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Kategori</label>
+                        <select id="add-kat" required>
+                            <option value="">Memuat kategori...</option>
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Satuan Terkecil</label>
+                            <input type="text" id="add-satuan" placeholder="Pcs, Kg, Ikat" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Harga Estimasi (Rp)</label>
+                            <input type="number" id="add-harga" min="0" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primary" style="width: 100%;">Simpan Bahan</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Edit Bahan -->
+    <div class="modal-overlay" id="modal-edit-bahan">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3>Edit Master Bahan</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="form-edit-bahan">
+                    <input type="hidden" id="edit-id">
+                    <div class="form-group">
+                        <label>Nama Bahan</label>
+                        <input type="text" id="edit-nama" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Kategori</label>
+                        <select id="edit-kat" required>
+                            <!-- Diisi JS -->
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Satuan Terkecil</label>
+                            <input type="text" id="edit-satuan" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Harga Estimasi (Rp)</label>
+                            <input type="number" id="edit-harga" min="0" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primary" style="width: 100%;">Simpan Perubahan</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        fetch('../components/sidebar-admin.html').then(r => r.text()).then(html => {
+            document.getElementById('admin-sidebar-placeholder').innerHTML = html;
+            const script = document.getElementById('admin-sidebar-placeholder').querySelector('script');
+            if (script) eval(script.innerText);
+        });
+    </script>
+    <script src="../assets/js/admin_kelola_bahan.js"></script>
+</body>
+</html>
+

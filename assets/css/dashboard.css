@@ -1,0 +1,319 @@
+.hero {
+    background: linear-gradient(135deg, rgba(10,77,60,0.92) 0%, rgba(26,122,92,0.88) 100%),
+                url('https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=1400&q=80');
+    background-size: cover;
+    background-position: center;
+    padding: 64px 6%;
+    color: var(--white);
+    border-radius: 0 0 50px 50px;
+}
+
+.hero-greeting {
+    font-size: 13px;
+    font-weight: 600;
+    opacity: 0.7;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.hero h1 {
+    font-size: 40px;
+    font-weight: 900;
+    line-height: 1.2;
+    margin-bottom: 12px;
+}
+
+.hero h1 span {
+    color: var(--primary);
+}
+
+.hero p {
+    font-size: 16px;
+    opacity: 0.8;
+    max-width: 480px;
+    margin-bottom: 28px;
+}
+
+.hero-btns {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.hero-btn {
+    padding: 13px 26px;
+    border-radius: var(--radius-lg);
+    font-weight: 700;
+    font-size: 14px;
+    transition: var(--transition);
+}
+
+.hero-btn-solid {
+    background: var(--primary);
+    color: var(--white);
+    box-shadow: 0 6px 20px var(--primary-shadow);
+}
+
+.hero-btn-solid:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+.hero-btn-ghost {
+    background: rgba(255,255,255,0.15);
+    color: var(--white);
+    border: 1.5px solid rgba(255,255,255,0.3);
+    backdrop-filter: blur(8px);
+}
+
+.hero-btn-ghost:hover {
+    background: rgba(255,255,255,0.25);
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: -40px;
+    padding: 0 6%;
+    position: relative;
+    z-index: 10;
+}
+
+.widget-card {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    padding: 28px;
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--border);
+}
+
+.widget-label {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--text-light);
+    margin-bottom: 12px;
+}
+
+.widget-value {
+    font-size: 38px;
+    font-weight: 900;
+    color: var(--text-dark);
+    letter-spacing: -1px;
+    margin-bottom: 14px;
+}
+
+.progress-track {
+    background: var(--bg);
+    height: 10px;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 12px;
+}
+
+.progress-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--primary), #FFB347);
+    width: 0%;
+    transition: width 1.5s ease-in-out;
+}
+
+.progress-fill.danger {
+    background: linear-gradient(90deg, #DC2626, #EF4444);
+}
+
+.expiry-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 14px;
+    background: var(--bg);
+    border-radius: var(--radius-sm);
+    margin-bottom: 10px;
+    border-left: 3px solid var(--primary);
+}
+
+.expiry-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.expiry-days {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.expiry-days.critical {
+    color: #DC2626;
+}
+
+.widget-link {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--primary);
+    margin-top: 16px;
+    transition: gap 0.2s;
+}
+
+.widget-link:hover {
+    color: var(--primary-dark);
+}
+
+.news-section {
+    padding: 48px 6%;
+}
+
+.news-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+}
+
+.news-card {
+    background: var(--white);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border);
+    transition: var(--transition);
+    cursor: pointer;
+}
+
+.news-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-md);
+}
+
+.news-img {
+    height: 180px;
+    overflow: hidden;
+}
+
+.news-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s;
+}
+
+.news-card:hover .news-img img {
+    transform: scale(1.05);
+}
+
+.news-body {
+    padding: 20px;
+}
+
+.news-views {
+    font-size: 12px;
+    color: var(--text-light);
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.news-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-dark);
+    line-height: 1.4;
+}
+
+.recipe-section {
+    padding: 0 6% 60px;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.section-header h2 {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--text-dark);
+}
+
+.see-all {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--primary);
+    transition: color 0.2s;
+}
+
+.see-all:hover {
+    color: var(--primary-dark);
+}
+
+.recipe-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+}
+
+.recipe-card {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border);
+    transition: var(--transition);
+}
+
+.recipe-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-md);
+}
+
+.recipe-thumb {
+    height: 190px;
+    overflow: hidden;
+    background: var(--bg);
+}
+
+.recipe-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s;
+}
+
+.recipe-card:hover .recipe-thumb img {
+    transform: scale(1.06);
+}
+
+.recipe-body {
+    padding: 22px;
+}
+
+.recipe-tag {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--primary);
+    margin-bottom: 8px;
+}
+
+.recipe-title {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--text-dark);
+    margin-bottom: 8px;
+}
+
+.recipe-meta {
+    display: flex;
+    gap: 16px;
+    font-size: 13px;
+    color: var(--text-light);
+    font-weight: 500;
+}

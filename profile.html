@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Profil - Olah.in</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="header-placeholder"></div>
+
+    <!-- Profile Grid Layout -->
+    <main class="profile-grid">
+        <!-- Left Column: Avatar display and file input -->
+        <section class="avatar-column">
+            <div class="avatar-wrapper" onclick="triggerFileInput()">
+                <img id="avatarImage" class="avatar-image" src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?q=80&w=300&auto=format&fit=crop" alt="Foto Profil">
+                <div class="avatar-overlay">
+                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 12.75a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0zM18.75 10.5h.008v.008h-.008V10.5z"></path>
+                    </svg>
+                </div>
+            </div>
+            
+            <!-- Hidden Input for file upload -->
+            <input type="file" id="fotoInput" accept="image/*" style="display: none;" onchange="previewAvatar(event)">
+
+            <h3 class="profile-username" id="displayUsername">-</h3>
+            <p class="profile-email" id="displayEmail">-</p>
+            <span class="profile-role-badge" id="displayRole">-</span>
+            
+            <button type="button" id="deleteFotoBtn" class="modal-btn btn-delete" style="display: none; border-radius: 30px; font-size: 0.85rem; padding: 8px 16px; margin-top: 15px;" onclick="deleteAvatar()">Hapus Foto</button>
+            <button type="button" class="modal-btn btn-delete" style="border-radius: 30px; font-size: 0.85rem; padding: 8px 16px; margin-top: 15px; width: 100%; border: 1px solid #ff4d4f; background-color: #ffefef; color: #ff4d4f; cursor: pointer;" onclick="logoutUser()">Logout</button>
+        </section>
+
+        <!-- Right Column: Profile editing form -->
+        <section class="profile-form-column">
+            <h3>Detail Profil</h3>
+
+            <!-- Alert Box for feedback -->
+            <div id="alertBox" class="alert-message"></div>
+
+            <form id="profileForm">
+                <div class="form-group">
+                    <label for="username">Nama Pengguna</label>
+                    <input type="text" id="username" class="form-input" placeholder="Masukkan nama" required style="border-radius: 30px; background-color: #fafafa; border: 1px solid #ddd; padding: 14px 20px;">
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Alamat Email</label>
+                    <input type="email" id="email" class="form-input" placeholder="Masukkan email" required style="border-radius: 30px; background-color: #fafafa; border: 1px solid #ddd; padding: 14px 20px;">
+                </div>
+
+                <div class="form-group">
+                    <label for="kategori_mhs">Kategori Mahasiswa</label>
+                    <select id="kategori_mhs">
+                        <option value="">-- Pilih Kategori --</option>
+                        <option value="mahasiswa hemat">Mahasiswa Hemat</option>
+                        <option value="mahasiswa pemula">Mahasiswa Pemula</option>
+                        <option value="mahasiswa yang tidak mau ribet">Mahasiswa yang Tidak Mau Ribet</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="hobi">Hobi</label>
+                    <input type="text" id="hobi" class="form-input" placeholder="Contoh: Memasak, Berenang, Game" style="border-radius: 30px; background-color: #fafafa; border: 1px solid #ddd; padding: 14px 20px;">
+                </div>
+
+                <div class="form-group">
+                    <label for="deskripsi">Tentang Saya (Bio)</label>
+                    <textarea id="deskripsi" placeholder="Tulis deskripsi singkat diri Anda..."></textarea>
+                </div>
+
+                <button type="submit" id="saveBtn" class="submit-btn" style="margin-top: 10px;">Simpan Perubahan</button>
+            </form>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-top">
+            <div class="footer-brand">
+                <h2 style="color: #ff7f17; font-weight: 800; font-size: 1.8rem; margin-bottom: 10px;">Olah.in</h2>
+                <p>Masak terencana, dompet terjaga</p>
+            </div>
+            
+            <div class="footer-links-container">
+                <div class="footer-column">
+                    <h5>Company</h5>
+                    <ul>
+                        <li><a href="#">About us</a></li>
+                        <li><a href="#">Career</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h5>Features</h5>
+                    <ul>
+                        <li><a href="#">Anggaran</a></li>
+                        <li><a href="#">Kelola bahan</a></li>
+                        <li><a href="#">Resep cerdas</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h5>Support</h5>
+                    <ul>
+                        <li><a href="#">Help center</a></li>
+                        <li><a href="#">Customer service</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Profile JS Script -->
+    <script>
+        const alertBox = document.getElementById('alertBox');
+        const saveBtn = document.getElementById('saveBtn');
+        const deleteFotoBtn = document.getElementById('deleteFotoBtn');
+        const placeholderAvatar = 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?q=80&w=300&auto=format&fit=crop';
+        
+        // Photo action state: 'keep', 'upload', 'delete'
+        let photoAction = 'keep';
+
+        const triggerFileInput = () => {
+            document.getElementById('fotoInput').click();
+        };
+
+        // Local Preview when User selects image file
+        const previewAvatar = (event) => {
+            const file = event.target.files[0];
+            if (file) {
+                photoAction = 'upload';
+                deleteFotoBtn.style.display = 'inline-block';
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    document.getElementById('avatarImage').src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        };
+
+        // Handles photo removal locally
+        const deleteAvatar = () => {
+            photoAction = 'delete';
+            document.getElementById('fotoInput').value = ''; // Clear file selection
+            document.getElementById('avatarImage').src = placeholderAvatar;
+            deleteFotoBtn.style.display = 'none';
+        };
+
+        const showAlert = (message, type) => {
+            alertBox.textContent = message;
+            alertBox.className = `alert-message alert-${type}`;
+            alertBox.style.display = 'block';
+        };
+
+        const hideAlert = () => {
+            alertBox.style.display = 'none';
+        };
+
+        const logoutUser = async () => {
+            if (confirm('Apakah Anda yakin ingin keluar?')) {
+                try {
+                    const res = await fetch('api/logout.php', { method: 'POST' });
+                    if (res.ok) {
+                        window.location.href = 'login.html';
+                    } else {
+                        showAlert('Gagal logout', 'error');
+                    }
+                } catch (err) {
+                    console.error('Logout err', err);
+                }
+            }
+        };
+
+        // Load profile values on load
+        const loadProfile = async () => {
+            try {
+                const response = await fetch('api/profile_handler.php');
+                if (response.status === 401) {
+                    window.location.href = 'login.html';
+                    return;
+                }
+                const data = await response.json();
+                if (data.success) {
+                    const user = data.user;
+                    
+                    document.getElementById('username').value = user.username || '';
+                    document.getElementById('email').value = user.email || '';
+                    document.getElementById('kategori_mhs').value = user.kategori_mhs || '';
+                    document.getElementById('hobi').value = user.hobi || '';
+                    document.getElementById('deskripsi').value = user.deskripsi || '';
+
+                    // Set displays
+                    document.getElementById('displayUsername').textContent = user.username || 'User';
+                    document.getElementById('displayEmail').textContent = user.email || '';
+                    document.getElementById('displayRole').textContent = user.role || 'user';
+
+                    if (user.foto_profil && user.foto_profil !== 'default.png') {
+                        document.getElementById('avatarImage').src = 'uploads/' + user.foto_profil;
+                        deleteFotoBtn.style.display = 'inline-block';
+                    } else {
+                        document.getElementById('avatarImage').src = placeholderAvatar;
+                        deleteFotoBtn.style.display = 'none';
+                    }
+                    photoAction = 'keep';
+                }
+            } catch (error) {
+                console.error('Error loading profile:', error);
+                showAlert('Gagal memuat detail profil.', 'error');
+            }
+        };
+
+        // Submit form handler
+        document.getElementById('profileForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            hideAlert();
+
+            saveBtn.disabled = true;
+            saveBtn.textContent = 'Menyimpan...';
+
+            const formData = new FormData();
+            formData.append('username', document.getElementById('username').value.trim());
+            formData.append('email', document.getElementById('email').value.trim());
+            formData.append('kategori_mhs', document.getElementById('kategori_mhs').value);
+            formData.append('hobi', document.getElementById('hobi').value.trim());
+            formData.append('deskripsi', document.getElementById('deskripsi').value.trim());
+
+            if (photoAction === 'delete') {
+                formData.append('delete_foto', '1');
+            } else if (photoAction === 'upload') {
+                const fileInput = document.getElementById('fotoInput');
+                if (fileInput.files[0]) {
+                    formData.append('foto_profil', fileInput.files[0]);
+                }
+            }
+
+            try {
+                const response = await fetch('api/profile_handler.php', {
+                    method: 'POST',
+                    body: formData // Sends as Multipart/form-data
+                });
+
+                const data = await response.json();
+                if (data.success) {
+                    showAlert('Profil berhasil disimpan!', 'success');
+                    
+                    // Update displays
+                    document.getElementById('displayUsername').textContent = data.username;
+                    
+                    if (data.foto_profil && data.foto_profil !== 'default.png') {
+                        document.getElementById('avatarImage').src = 'uploads/' + data.foto_profil;
+                        deleteFotoBtn.style.display = 'inline-block';
+                    } else {
+                        document.getElementById('avatarImage').src = placeholderAvatar;
+                        deleteFotoBtn.style.display = 'none';
+                    }
+                    
+                    photoAction = 'keep';
+                    document.getElementById('fotoInput').value = ''; // Reset uploader input
+                    
+                    setTimeout(() => {
+                        hideAlert();
+                    }, 3000);
+                } else {
+                    showAlert(data.message || 'Gagal memperbarui profil.', 'error');
+                }
+            } catch (error) {
+                console.error('Error updating profile:', error);
+                showAlert('Terjadi kesalahan pada server.', 'error');
+            } finally {
+                saveBtn.disabled = false;
+                saveBtn.textContent = 'Simpan Perubahan';
+            }
+        });
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', () => {
+            fetch('components/header.html').then(r => r.text()).then(html => {
+                document.getElementById('header-placeholder').innerHTML = html;
+                const script = document.getElementById('header-placeholder').querySelector('script');
+                if (script) eval(script.innerText);
+            });
+            loadProfile();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,313 @@
+.admin-layout {
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+    background: #FAFAFA;
+}
+
+.admin-sidebar {
+    width: 260px;
+    background: var(--green-dark);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex-shrink: 0;
+    overflow-y: auto;
+}
+
+.admin-sidebar-brand {
+    padding: 28px 24px 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.admin-sidebar-brand h1 {
+    font-size: 24px;
+    font-weight: 900;
+    color: var(--white);
+    letter-spacing: -0.5px;
+}
+
+.admin-sidebar-brand h1 span {
+    color: var(--primary);
+}
+
+.admin-sidebar-brand p {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    margin-top: 4px;
+}
+
+.admin-nav {
+    padding: 16px 12px;
+    flex: 1;
+}
+
+.admin-nav-section {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: rgba(255,255,255,0.35);
+    padding: 16px 12px 8px;
+}
+
+.admin-nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 14px;
+    border-radius: var(--radius-sm);
+    color: rgba(255,255,255,0.65);
+    font-size: 14px;
+    font-weight: 600;
+    transition: var(--transition);
+    margin-bottom: 3px;
+}
+
+.admin-nav-item:hover {
+    background: rgba(255,255,255,0.08);
+    color: var(--white);
+}
+
+.admin-nav-item.active {
+    background: var(--primary);
+    color: var(--white);
+    box-shadow: 0 4px 15px var(--primary-shadow);
+}
+
+.admin-nav-item svg {
+    flex-shrink: 0;
+    opacity: 0.9;
+}
+
+.admin-user-info {
+    padding: 16px;
+    margin: 12px;
+    background: rgba(255,255,255,0.06);
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.admin-user-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--white);
+    font-weight: 900;
+    font-size: 16px;
+    flex-shrink: 0;
+}
+
+.admin-user-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--white);
+}
+
+.admin-user-role {
+    font-size: 11px;
+    color: rgba(255,255,255,0.5);
+}
+
+.admin-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.admin-topbar {
+    background: var(--white);
+    padding: 0 32px;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+}
+
+.admin-topbar-title h2 {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--text-dark);
+}
+
+.admin-topbar-title p {
+    font-size: 13px;
+    color: var(--text-light);
+    font-weight: 500;
+}
+
+.admin-search {
+    position: relative;
+}
+
+.admin-search input {
+    padding: 10px 16px 10px 38px;
+    border: 1.5px solid var(--border);
+    border-radius: 999px;
+    font-size: 13px;
+    background: var(--bg);
+    color: var(--text-dark);
+    width: 240px;
+    transition: var(--transition);
+    font-family: 'Outfit', sans-serif;
+}
+
+.admin-search input:focus {
+    border-color: var(--primary);
+    background: var(--white);
+    box-shadow: 0 0 0 3px var(--primary-shadow);
+}
+
+.admin-search-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-light);
+    pointer-events: none;
+}
+
+.admin-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 28px 32px;
+}
+
+.admin-table-wrap {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.admin-table thead th {
+    background: var(--primary-light);
+    color: var(--green-dark);
+    padding: 16px 20px;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    border-bottom: 2px solid rgba(255,127,23,0.1);
+}
+
+.admin-table tbody td {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+    color: var(--text-dark);
+    vertical-align: middle;
+}
+
+.admin-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.admin-table tbody tr {
+    transition: background 0.15s;
+}
+
+.admin-table tbody tr:hover {
+    background: var(--bg);
+}
+
+.admin-bahan-icon {
+    width: 42px;
+    height: 42px;
+    background: var(--primary-light);
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+}
+
+.admin-kat-badge {
+    background: #D1FAE5;
+    color: #065F46;
+    border: 1px solid #A7F3D0;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.admin-satuan-badge {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    padding: 4px 10px;
+    border-radius: var(--radius-sm);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-mid);
+}
+
+.admin-row-actions {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+}
+
+.admin-edit-btn {
+    background: #DBEAFE;
+    color: #1D4ED8;
+    padding: 7px;
+    border-radius: var(--radius-sm);
+    transition: var(--transition);
+}
+
+.admin-edit-btn:hover {
+    background: #1D4ED8;
+    color: var(--white);
+}
+
+.admin-del-btn {
+    background: #FEE2E2;
+    color: #DC2626;
+    padding: 7px;
+    border-radius: var(--radius-sm);
+    transition: var(--transition);
+}
+
+.admin-del-btn:hover {
+    background: #DC2626;
+    color: var(--white);
+}
+
+.admin-footer {
+    padding: 16px 32px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--text-light);
+    background: var(--white);
+}
+
+.admin-footer a {
+    color: var(--text-light);
+    transition: color 0.2s;
+}
+
+.admin-footer a:hover {
+    color: var(--primary);
+}

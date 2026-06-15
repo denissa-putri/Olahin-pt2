@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anggaran - Olah.in</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="header-placeholder"></div>
+
+    <main class="main-grid">
+        <div class="card">
+            <div class="card-header">
+                <h3>Status anggaran sekarang</h3>
+                <p id="budgetYearText">Anggaran untuk 2026</p>
+            </div>
+            
+            <div>
+                <div class="budget-amount" id="aktualPengeluaran">Rp.0</div>
+                <div class="budget-limit" id="targetBulanan">Dari Rp.0</div>
+                
+                <div class="progress-container">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressBarFill" style="width: 0%;"></div>
+                    </div>
+                    <div class="progress-percentage" id="progressPercentText">0%</div>
+                </div>
+                
+                <div class="budget-remaining" id="sisaAnggaran">Sisa: Rp.0</div>
+            </div>
+            
+            <button class="card-btn">Lihat semua transaksi</button>
+        </div>
+
+        <!-- Expense Chart Card -->
+        <div class="card">
+            <div class="card-header">
+                <h3>Data pengeluaran <span style="font-weight: 400; font-size: 1.1rem; color: #777;">/Minggu</span></h3>
+            </div>
+            
+            <!-- Custom CSS Chart -->
+            <div class="chart-container">
+                <div class="chart-bar-wrapper">
+                    <div class="chart-bar" id="bar1" style="height: 5%;"><span class="chart-value" id="val1">0</span></div>
+                    <div class="chart-label">1</div>
+                </div>
+                <div class="chart-bar-wrapper">
+                    <div class="chart-bar" id="bar2" style="height: 5%;"><span class="chart-value" id="val2">0</span></div>
+                    <div class="chart-label">2</div>
+                </div>
+                <div class="chart-bar-wrapper">
+                    <div class="chart-bar" id="bar3" style="height: 5%;"><span class="chart-value" id="val3">0</span></div>
+                    <div class="chart-label">3</div>
+                </div>
+                <div class="chart-bar-wrapper">
+                    <div class="chart-bar" id="bar4" style="height: 5%;"><span class="chart-value" id="val4">0</span></div>
+                    <div class="chart-label">4</div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Weekly Grocery Kanban Section -->
+    <section class="weekly-section">
+        <div class="weekly-header">
+            <h3>Weekly Grocery</h3>
+            <div class="week-navigation" style="display: flex; align-items: center; gap: 12px;">
+                <button class="nav-btn" onclick="changeWeek(-1)" style="background: none; border: 1px solid #ddd; border-radius: 50%; width: 32px; height: 32px; cursor: pointer; font-weight: bold; font-size: 1.1rem; display: flex; align-items: center; justify-content: center; transition: var(--transition); color: #333;" onmouseover="this.style.borderColor='var(--primary-orange)'; this.style.color='var(--primary-orange)'" onmouseout="this.style.borderColor='#ddd'; this.style.color='#333'">&lt;</button>
+                <span id="weekDisplayLabel" class="week-navigation-badge" style="cursor: default; user-select: none;">Minggu 1</span>
+                <button class="nav-btn" onclick="changeWeek(1)" style="background: none; border: 1px solid #ddd; border-radius: 50%; width: 32px; height: 32px; cursor: pointer; font-weight: bold; font-size: 1.1rem; display: flex; align-items: center; justify-content: center; transition: var(--transition); color: #333;" onmouseover="this.style.borderColor='var(--primary-orange)'; this.style.color='var(--primary-orange)'" onmouseout="this.style.borderColor='#ddd'; this.style.color='#333'">&gt;</button>
+            </div>
+        </div>
+
+        <!-- 5 Columns representing Days of the week -->
+        <div class="weekly-columns">
+            <!-- Senin -->
+            <div class="column" data-day="Senin">
+                <h4 class="column-title">Senin</h4>
+                <div class="grocery-list" id="listSenin"></div>
+                <button class="add-column-btn" onclick="openAddModal('Senin')">+</button>
+            </div>
+
+            <!-- Selasa -->
+            <div class="column" data-day="Selasa">
+                <h4 class="column-title">Selasa</h4>
+                <div class="grocery-list" id="listSelasa"></div>
+                <button class="add-column-btn" onclick="openAddModal('Selasa')">+</button>
+            </div>
+
+            <!-- Rabu -->
+            <div class="column" data-day="Rabu">
+                <h4 class="column-title">Rabu</h4>
+                <div class="grocery-list" id="listRabu"></div>
+                <button class="add-column-btn" onclick="openAddModal('Rabu')">+</button>
+            </div>
+
+            <!-- Kamis -->
+            <div class="column" data-day="Kamis">
+                <h4 class="column-title">Kamis</h4>
+                <div class="grocery-list" id="listKamis"></div>
+                <button class="add-column-btn" onclick="openAddModal('Kamis')">+</button>
+            </div>
+
+            <!-- Jumat -->
+            <div class="column" data-day="Jumat">
+                <h4 class="column-title">Jumat</h4>
+                <div class="grocery-list" id="listJumat"></div>
+                <button class="add-column-btn" onclick="openAddModal('Jumat')">+</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal Form (Create / Edit) -->
+    <div class="modal-overlay" id="groceryModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="modalTitle">Tambah Bahan Belanjaan</h3>
+                <button class="modal-close-btn" onclick="closeModal()">
+                    <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <form id="groceryForm">
+                <!-- Hidden inputs -->
+                <input type="hidden" id="formIdGrocery">
+                <input type="hidden" id="formDay">
+
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="formName">Nama Bahan</label>
+                        <input type="text" id="formName" placeholder="Contoh: Bawang, Minyak" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="formQuantity">Kuantitas</label>
+                        <input type="text" id="formQuantity" placeholder="Contoh: 1kg, 300ml" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="formPrice">Harga Estimasi (Rp)</label>
+                        <input type="number" id="formPrice" placeholder="Contoh: 20000" min="1" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="formCategory">Kategori Bahan</label>
+                        <select id="formCategory" required style="width: 100%; padding: 14px 20px; border-radius: 30px; border: 1px solid #ddd; background-color: #fafafa; font-family: var(--font-family); outline: none; appearance: none; background-image: url(&quot;data:image/svg+xml;utf8,<svg fill='black' height='24' viewBox='0 0 24 24' width='24' xmlns='http://www.w3.org/2000/svg'><path d='M7 10l5 5 5-5z'/><path d='M0 0h24v24H0z' fill='none'/></svg>&quot;); background-repeat: no-repeat; background-position: right 20px center;">
+                            <option value="">-- Pilih Kategori --</option>
+                            <option value="Sayuran">Sayuran</option>
+                            <option value="Bumbu Dapur">Bumbu Dapur</option>
+                            <option value="Daging & Ikan">Daging & Ikan</option>
+                            <option value="Susu & Telur">Susu & Telur</option>
+                            <option value="Bahan Pokok">Bahan Pokok</option>
+                            <option value="Lainnya">Lainnya</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="modal-btn btn-delete" id="deleteBtn" style="display: none;" onclick="deleteItem()">Hapus</button>
+                    <button type="button" class="modal-btn btn-cancel" onclick="closeModal()">Batal</button>
+                    <button type="submit" class="modal-btn btn-submit">Simpan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-top">
+            <div class="footer-brand">
+                <h2 style="color: #ff7f17; font-weight: 800; font-size: 1.8rem; margin-bottom: 10px;">Olah.in</h2>
+                <p>Masak terencana, dompet terjaga</p>
+            </div>
+            
+            <div class="footer-links-container">
+                <div class="footer-column">
+                    <h5>Company</h5>
+                    <ul>
+                        <li><a href="#">About us</a></li>
+                        <li><a href="#">Career</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h5>Features</h5>
+                    <ul>
+                        <li><a href="#">Anggaran</a></li>
+                        <li><a href="#">Kelola bahan</a></li>
+                        <li><a href="#">Resep cerdas</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h5>Support</h5>
+                    <ul>
+                        <li><a href="#">Help center</a></li>
+                        <li><a href="#">Customer service</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Dashboard JavaScript logic -->
+    <script>
+        // Store current loaded groceries in memory
+        let localGroceries = {};
+        let currentWeek = 1;
+
+        const changeWeek = (dir) => {
+            const nextWeek = currentWeek + dir;
+            if (nextWeek >= 1 && nextWeek <= 4) {
+                currentWeek = nextWeek;
+                document.getElementById('weekDisplayLabel').textContent = `Minggu ${currentWeek}`;
+                loadBudgetData();
+            }
+        };
+
+        // Format helper
+        const formatRupiah = (number) => {
+            return new Intl.NumberFormat('id-ID', {
+                style: 'currency',
+                currency: 'IDR',
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 0
+            }).format(number).replace('Rp', 'Rp.');
+        };
+
+        // Format short text (e.g. 20rb instead of 20000) for chart values
+        const formatShortNumber = (num) => {
+            if (num >= 1000000) {
+                return (num / 1000000).toFixed(1).replace('.0', '') + 'M';
+            }
+            if (num >= 1000) {
+                return (num / 1000).toFixed(0) + 'rb';
+            }
+            return num;
+        };
+
+        // Open Modal to Add Item
+        const openAddModal = (day) => {
+            document.getElementById('modalTitle').textContent = 'Tambah Bahan Belanjaan';
+            document.getElementById('formIdGrocery').value = '';
+            document.getElementById('formDay').value = day;
+            document.getElementById('formName').value = '';
+            document.getElementById('formQuantity').value = '';
+            document.getElementById('formPrice').value = '';
+            document.getElementById('formCategory').value = '';
+            document.getElementById('deleteBtn').style.display = 'none';
+
+            document.getElementById('groceryModal').style.display = 'flex';
+        };
+
+        // Open Modal to Edit Item
+        const openEditModal = (id, name, quantity, price, category, day) => {
+            document.getElementById('modalTitle').textContent = 'Ubah Bahan Belanjaan';
+            document.getElementById('formIdGrocery').value = id;
+            document.getElementById('formDay').value = day;
+            document.getElementById('formName').value = name;
+            document.getElementById('formQuantity').value = quantity;
+            document.getElementById('formPrice').value = price;
+            document.getElementById('formCategory').value = category || '';
+            document.getElementById('deleteBtn').style.display = 'block';
+
+            document.getElementById('groceryModal').style.display = 'flex';
+        };
+
+        // Close modal
+        const closeModal = () => {
+            document.getElementById('groceryModal').style.display = 'none';
+        };
+
+        // Load data from backend
+        const loadBudgetData = async () => {
+            try {
+                const response = await fetch(`api/get_budget_data.php?week=${currentWeek}`);
+                if (response.status === 401) {
+                    window.location.href = 'login.html';
+                    return;
+                }
+                const data = await response.json();
+                
+                if (data.success) {
+                    // 1. Populate Budget Summary
+                    const budget = data.budget;
+                    const target = parseInt(budget.target_bulanan) || 0;
+                    const aktual = parseInt(budget.total_pengeluaran_aktual) || 0;
+                    const sisa = target - aktual;
+                    const percent = target > 0 ? Math.min(Math.round((aktual / target) * 100), 100) : 0;
+
+                    document.getElementById('aktualPengeluaran').textContent = formatRupiah(aktual);
+                    document.getElementById('targetBulanan').textContent = `Dari ${formatRupiah(target)}`;
+                    document.getElementById('sisaAnggaran').textContent = `Sisa: ${formatRupiah(sisa)}`;
+                    document.getElementById('progressBarFill').style.width = `${percent}%`;
+                    document.getElementById('progressPercentText').textContent = `${percent}%`;
+
+                    const dateObj = new Date();
+                    document.getElementById('budgetYearText').textContent = `Anggaran untuk ${dateObj.getFullYear()}`;
+
+                    // 2. Populate Weekly Chart Heights
+                    const chart = data.weekly_chart;
+                    const maxVal = Math.max(...Object.values(chart), 100000); // Normalize heights
+                    for (let w = 1; w <= 4; w++) {
+                        const barHeight = Math.max((chart[w] / maxVal) * 85, 5); // Max bar height percent
+                        document.getElementById(`bar${w}`).style.height = `${barHeight}%`;
+                        document.getElementById(`val${w}`).textContent = formatShortNumber(chart[w]);
+                    }
+
+                    // 3. Populate Groceries
+                    localGroceries = data.groceries;
+                    ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat'].forEach(day => {
+                        const container = document.getElementById(`list${day}`);
+                        container.innerHTML = '';
+                        const items = localGroceries[day] || [];
+                        items.forEach(item => {
+                            const card = document.createElement('div');
+                            card.className = 'grocery-card';
+                            // Bind details inside click handler
+                            card.addEventListener('click', () => {
+                                openEditModal(item.id_grocery, item.nama_barang, item.kuantitas, item.harga, item.kategori, day);
+                            });
+                            card.innerHTML = `
+                                <div class="grocery-name">${item.nama_barang} - ${item.kuantitas}</div>
+                                <div class="grocery-price">${formatRupiah(item.harga)}</div>
+                            `;
+                            container.appendChild(card);
+                        });
+                    });
+                }
+            } catch (error) {
+                console.error('Failed to load budget data:', error);
+            }
+        };
+
+        // Submit form (Create / Update)
+        document.getElementById('groceryForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const id = document.getElementById('formIdGrocery').value;
+            const day = document.getElementById('formDay').value;
+            const name = document.getElementById('formName').value.trim();
+            const quantity = document.getElementById('formQuantity').value.trim();
+            const price = parseInt(document.getElementById('formPrice').value);
+            const category = document.getElementById('formCategory').value;
+
+            const isEdit = id !== '';
+            const action = isEdit ? 'update' : 'create';
+
+            const payload = {
+                action,
+                nama_barang: name,
+                kuantitas: quantity,
+                harga: price,
+                kategori: category,
+                minggu_ke: currentWeek,
+                hari: day
+            };
+
+            if (isEdit) {
+                payload.id_grocery = parseInt(id);
+            }
+
+            try {
+                const response = await fetch('api/manage_grocery.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const res = await response.json();
+                if (res.success) {
+                    closeModal();
+                    await loadBudgetData();
+                } else {
+                    alert(res.message);
+                }
+            } catch (error) {
+                console.error('Error submitting grocery:', error);
+                alert('Gagal menyimpan bahan belanjaan.');
+            }
+        });
+
+        // Delete grocery item
+        const deleteItem = async () => {
+            const id = document.getElementById('formIdGrocery').value;
+            if (!id) return;
+
+            if (confirm('Apakah Anda yakin ingin menghapus bahan ini dari daftar?')) {
+                try {
+                    const response = await fetch('api/manage_grocery.php', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            action: 'delete',
+                            id_grocery: parseInt(id)
+                        })
+                    });
+                    const res = await response.json();
+                    if (res.success) {
+                        closeModal();
+                        await loadBudgetData();
+                    } else {
+                        alert(res.message);
+                    }
+                } catch (error) {
+                    console.error('Delete error:', error);
+                    alert('Gagal menghapus bahan.');
+                }
+            }
+        };
+
+        // Initialize Page
+        document.addEventListener('DOMContentLoaded', () => {
+            loadBudgetData();
+        });
+    </script>
+    <script>
+        fetch('components/header.html').then(r => r.text()).then(html => { document.getElementById('header-placeholder').innerHTML = html; const script = document.getElementById('header-placeholder').querySelector('script'); if(script) eval(script.innerText); });
+    </script>
+</body>
+</html>
